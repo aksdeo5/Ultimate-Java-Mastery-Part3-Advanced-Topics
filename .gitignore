@@ -1,0 +1,35 @@
+# Compiled class files
+*.class
+
+# Package files
+*.jar
+*.war
+*.ear
+
+# VS Code settings
+.vscode/
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+*.bak
+*.swp
+*~
+
+# OS-specific files
+.DS_Store       # macOS
+Thumbs.db       # Windows
+
+# IDE-specific files
+*.iml
+.idea/
+
+# Backup or autosave files
+*.sav
+*.swo
+
+# bin and out directories (commonly used for compiled outputs)
+bin/
+out/
