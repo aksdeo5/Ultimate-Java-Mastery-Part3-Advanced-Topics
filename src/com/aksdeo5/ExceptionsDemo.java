@@ -2,12 +2,13 @@ package com.aksdeo5;
 
 public class ExceptionsDemo {
 
-  public static void launch() {
+  public static void launch() throws Exception {
     var account = new Account();
     try {
       account.deposit(-1);
     } catch (Exception e) {
-      e.printStackTrace();
+      System.out.println("Logging");
+      throw e;
     }
   }
 
