@@ -8,12 +8,19 @@ import java.text.SimpleDateFormat;
 public class ExceptionsDemo {
 
   public static void launch() {
+    FileReader reader = null;
     try {
-      FileReader reader = new FileReader("file.txt");
+      reader = new FileReader("file.txt");
       int value = reader.read();
       new SimpleDateFormat().parse("");
     } catch (IOException | ParseException e) {
       System.out.println(e.getMessage());
+    } finally {
+      try {
+        reader.close();
+      } catch (IOException e) {
+        e.printStackTrace();
+      }
     }
   }
 
