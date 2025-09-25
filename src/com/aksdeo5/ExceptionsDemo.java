@@ -5,10 +5,9 @@ public class ExceptionsDemo {
   public static void launch() throws Exception {
     var account = new Account();
     try {
-      account.deposit(-1);
+      account.withdraw(100);
     } catch (Exception e) {
-      System.out.println("Logging");
-      throw e;
+      e.printStackTrace();
     }
   }
 
