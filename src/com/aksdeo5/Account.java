@@ -9,9 +9,8 @@ public class Account {
     }
   }
 
-  public void withdraw(float amount) throws InsufficientBalanceException {
-    if (amount > balance) {
-      throw new InsufficientBalanceException();
-    }
+  public void withdraw(float amount) throws AccountException {
+    if (amount > balance)
+      throw new AccountException(new InsufficientBalanceException());
   }
 }

@@ -7,7 +7,7 @@ public class ExceptionsDemo {
     try {
       account.withdraw(100);
     } catch (Exception e) {
-      e.printStackTrace();
+      System.out.println(e.getCause().getMessage());
     }
   }
 
