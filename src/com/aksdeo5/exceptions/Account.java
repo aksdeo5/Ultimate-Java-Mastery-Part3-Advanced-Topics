@@ -1,4 +1,4 @@
-package com.aksdeo5;
+package com.aksdeo5.exceptions;
 
 public class Account {
   private float balance;
