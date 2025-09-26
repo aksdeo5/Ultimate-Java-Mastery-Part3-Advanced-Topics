@@ -2,17 +2,13 @@ package com.aksdeo5.generics;
 
 public class GenericsDemo {
   public static void launch() {
-    var list = new GenericList<Integer>();
-    // add(E e) method now explicitly accepts only Integers
-    list.add(1);
+    // Following line yields compiler error.
+    // Type paramater E in GenericList<E> is bounded to accept only type arguments
+    // which are comparable and clonable, but Integer is not clonable.
+    // var numbers = new GenericList<Integer>();
 
-    // Following lines yield complier error
-    // list.add("1");
-    // list.add(new User());
-
-    // get(int index) method now explicitly returns Integer reference
-    int number = list.get(0);
-
-    System.out.println(number);
+    // The type arugument User is both comparable and clonable.
+    @SuppressWarnings("unused")
+    var users = new GenericList<User>();
   }
 }
