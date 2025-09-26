@@ -2,8 +2,8 @@ package com.aksdeo5.generics;
 
 public class GenericsDemo {
   public static void launch() {
-    var max = Utils.max(new User(5), new User(7));
+    Utils.print("year", 1993);
 
-    System.out.println(max);
+    System.out.println(new KeyValuePair<String, Integer>("year", 1993));
   }
 }
