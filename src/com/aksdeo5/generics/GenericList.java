@@ -1,7 +1,7 @@
 package com.aksdeo5.generics;
 
 @SuppressWarnings("rawtypes")
-public class GenericList<E extends Comparable & Cloneable> {
+public class GenericList<E extends Comparable> {
   @SuppressWarnings("unchecked")
   private E[] items = (E[]) new Object[10];
   private int count;
@@ -13,5 +13,4 @@ public class GenericList<E extends Comparable & Cloneable> {
   public E get(int index) {
     return items[index];
   }
-
 }

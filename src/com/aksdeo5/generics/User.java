@@ -1,12 +1,14 @@
 package com.aksdeo5.generics;
 
-@SuppressWarnings("rawtypes")
-public class User implements Comparable, Cloneable {
+public class User implements Comparable<User> {
+  private int points;
 
-  @Override
-  public int compareTo(Object o) {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'compareTo'");
+  public User(int points) {
+    this.points = points;
   }
 
+  @Override
+  public int compareTo(User other) {
+    return points - other.points;
+  }
 }

@@ -2,13 +2,14 @@ package com.aksdeo5.generics;
 
 public class GenericsDemo {
   public static void launch() {
-    // Following line yields compiler error.
-    // Type paramater E in GenericList<E> is bounded to accept only type arguments
-    // which are comparable and clonable, but Integer is not clonable.
-    // var numbers = new GenericList<Integer>();
+    var user1 = new User(5);
+    var user2 = new User(7);
 
-    // The type arugument User is both comparable and clonable.
-    @SuppressWarnings("unused")
-    var users = new GenericList<User>();
+    if (user1.compareTo(user2) < 0)
+      System.out.println("user1 < user2");
+    else if (user1.compareTo(user2) == 0)
+      System.out.println("user1 = user2");
+    else
+      System.out.println("user1 > user2");
   }
 }
