@@ -1,0 +1,16 @@
+package com.aksdeo5.generics;
+
+public class GenericList<E> {
+  @SuppressWarnings("unchecked")
+  private E[] items = (E[]) new Object[10];
+  private int count;
+
+  public void add(E item) {
+    items[count++] = item;
+  }
+
+  public E get(int index) {
+    return items[index];
+  }
+
+}
