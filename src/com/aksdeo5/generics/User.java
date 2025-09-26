@@ -8,6 +8,11 @@ public class User implements Comparable<User> {
   }
 
   @Override
+  public String toString() {
+    return "User [points=" + points + "]";
+  }
+
+  @Override
   public int compareTo(User other) {
     return points - other.points;
   }
