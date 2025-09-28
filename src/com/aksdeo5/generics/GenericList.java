@@ -1,6 +1,6 @@
 package com.aksdeo5.generics;
 
-public class GenericList<E extends Comparable<E> & Cloneable> {
+public class GenericList<E extends Comparable<? super E> & Cloneable> {
   private Object[] items = new Object[10];
   private int count;
 
