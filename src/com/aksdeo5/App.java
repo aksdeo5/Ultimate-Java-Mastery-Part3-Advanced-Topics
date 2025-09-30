@@ -1,9 +1,9 @@
 package com.aksdeo5;
 
-import com.aksdeo5.generics.GenericsDemo;
+import com.aksdeo5.collections.CollectionsDemo;
 
 public class App {
     public static void main(String[] args) {
-        GenericsDemo.launch();
+        CollectionsDemo.launch();
     }
 }
