@@ -17,7 +17,20 @@ public class GenericList<E> implements Iterable<E> {
 
   @Override
   public Iterator<E> iterator() {
-    // TODO Auto-generated method stub
-    throw new UnsupportedOperationException("Unimplemented method 'iterator'");
+    return new ListIterator();
+  }
+
+  private class ListIterator implements Iterator<E> {
+    private int next;
+
+    @Override
+    public boolean hasNext() {
+      return next < count;
+    }
+
+    @Override
+    public E next() {
+      return items[next++];
+    }
   }
 }
