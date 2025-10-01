@@ -1,39 +1,29 @@
 package com.aksdeo5.collections;
 
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 
 public class CollectionsDemo {
 
   public static void launch() {
-    Collection<String> collection = new ArrayList<>();
+    List<String> list = new ArrayList<>();
     // collection.add("a");
     // collection.add("b");
     // collection.add("c");
 
-    Collections.addAll(collection, "a", "b", "c");
+    Collections.addAll(list, "a", "b", "c", "a");
 
-    // for (var element : collection)
-    // System.out.println(element);
+    // list.add(0, "!");
+    // System.out.println(list.get(0));
+    // list.set(0, "a+");
+    // String removed = list.remove(0);
+    // System.out.println(list.indexOf("a"));
+    // System.out.println(list.lastIndexOf("a"));
+    // System.out.println(list.indexOf("+a"));
+    // System.out.println(list.subList(0, 3));
 
-    // System.out.println(collection.size());
-    // collection.remove("a");
-    // collection.clear();
-    // System.out.println(collection.isEmpty());
-    // System.out.println(collection.contains("a"));
-
-    // var objects = collection.toArray();
-    // System.out.println(Arrays.toString(objects));
-    // var strings = collection.toArray(new String[0]);
-    // System.out.println(Arrays.toString(strings));
-
-    // Collection<String> other = new ArrayList<>();
-    // other.addAll(collection);
-    // System.out.println(collection == other);
-    // System.out.println(collection.equals(other));
-
-    System.out.println(collection);
+    System.out.println(list);
   }
 
 }
