@@ -8,11 +8,11 @@ public class CollectionsDemo {
 
   public static void launch() {
     List<Customer> customers = new ArrayList<>();
-    customers.add(new Customer("b"));
-    customers.add(new Customer("a"));
-    customers.add(new Customer("c"));
+    customers.add(new Customer("b", "e3"));
+    customers.add(new Customer("a", "e2"));
+    customers.add(new Customer("c", "e1"));
 
-    Collections.sort(customers);
+    Collections.sort(customers, new EmailComparator());
     System.out.println(customers);
   }
 
