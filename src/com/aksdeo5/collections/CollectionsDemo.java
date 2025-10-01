@@ -1,25 +1,39 @@
 package com.aksdeo5.collections;
 
-import java.util.Iterator;
-
-import com.aksdeo5.generics.GenericList;
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.Collections;
 
 public class CollectionsDemo {
 
   public static void launch() {
-    var list = new GenericList<String>();
+    Collection<String> collection = new ArrayList<>();
+    // collection.add("a");
+    // collection.add("b");
+    // collection.add("c");
 
-    list.add("a");
-    list.add("b");
+    Collections.addAll(collection, "a", "b", "c");
 
-    // Iterating using iterator explicitly.
-    Iterator<String> iterator = list.iterator();
-    while (iterator.hasNext())
-      System.out.println(iterator.next());
+    // for (var element : collection)
+    // System.out.println(element);
 
-    // Iterating using for-each statement: Syntactical sugar over iterable.
-    for (String element : list)
-      System.out.println(element);
+    // System.out.println(collection.size());
+    // collection.remove("a");
+    // collection.clear();
+    // System.out.println(collection.isEmpty());
+    // System.out.println(collection.contains("a"));
+
+    // var objects = collection.toArray();
+    // System.out.println(Arrays.toString(objects));
+    // var strings = collection.toArray(new String[0]);
+    // System.out.println(Arrays.toString(strings));
+
+    // Collection<String> other = new ArrayList<>();
+    // other.addAll(collection);
+    // System.out.println(collection == other);
+    // System.out.println(collection.equals(other));
+
+    System.out.println(collection);
   }
 
 }
