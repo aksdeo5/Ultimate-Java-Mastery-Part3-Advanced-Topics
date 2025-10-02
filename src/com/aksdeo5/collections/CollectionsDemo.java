@@ -1,38 +1,35 @@
 package com.aksdeo5.collections;
 
-import java.util.ArrayDeque;
-import java.util.Queue;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Set;
 
 public class CollectionsDemo {
 
   public static void launch() {
-    Queue<String> queue = new ArrayDeque<>();
+    // Set<String> set = new HashSet<>();
+    // set.add("sky");
+    // set.add("is");
+    // set.add("blue");
+    // set.add("blue");
 
-    // Throws exception if capacity restricted queue is full.
-    queue.add("a");
-    queue.add("b");
-    queue.add("c");
+    // Collection<String> collection = new ArrayList<>();
+    // Collections.addAll(collection, "a", "b", "c", "a");
+    // Set<String> set = new HashSet<>(collection);
 
-    // Returns false if capacity restricted queue is full.
-    queue.offer("d");
+    Set<String> set = new HashSet<>(Arrays.asList("a", "b", "c", "d"));
+    Set<String> other = new HashSet<>(Arrays.asList("c", "d", "e", "f"));
 
-    // // Throws exception if the queue is empty.
-    // String front = queue.element();
-    // System.out.println(front);
+    // // Union
+    // set.addAll(other);
 
-    // // Returns null if the queue is empty.
-    // String front = queue.peek();
-    // System.out.println(front);
+    // // Intersection
+    // set.retainAll(other);
 
-    // // Throws exception if the queue is empty.
-    // String dequeued = queue.remove();
-    // System.out.println(dequeued);
+    // Differecne
+    set.removeAll(other);
 
-    // Returns null if the queue is empty.
-    String dequeued = queue.poll();
-    System.out.println(dequeued);
-
-    System.out.println(queue);
+    System.out.println(set);
   }
 
 }
