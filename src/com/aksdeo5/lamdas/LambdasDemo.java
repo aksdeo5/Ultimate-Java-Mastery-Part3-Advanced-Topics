@@ -1,22 +1,38 @@
 package com.aksdeo5.lamdas;
 
 public class LambdasDemo {
-  private static String prefixStatic = "-";
-  private String prefixInstance = "-";
 
-  public void run() {
-    greet(message -> System.out.println(prefixInstance + message));
-    greet(message -> System.out.println(this.prefixInstance + message));
+  public LambdasDemo() {
+  }
+
+  public LambdasDemo(String message) {
+    System.out.println(message);
   }
 
   public static void launch() {
-    String prefixLocal = "-";
-    greet(message -> System.out.println(prefixLocal + message));
-    greet(message -> System.out.println(prefixStatic + message));
+    greet(LambdasDemo::printStatic);
+    greet(LambdasDemo::new);
   }
 
   public static void greet(Printer printer) {
     printer.print("Hello, world!");
+  }
+
+  public static void printStatic(String message) {
+    System.out.println(message);
+  }
+
+  public void run() {
+    greetInstance(this::printInstance);
+    greetInstance(LambdasDemo::new);
+  }
+
+  public void greetInstance(Printer printer) {
+    printer.print("Hello, world!");
+  }
+
+  public void printInstance(String message) {
+    System.out.println(message);
   }
 
 }
