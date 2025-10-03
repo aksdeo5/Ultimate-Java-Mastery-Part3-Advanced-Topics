@@ -2,15 +2,11 @@ package com.aksdeo5.lamdas;
 
 public class LambdasDemo {
 
+  @SuppressWarnings("unused")
   public static void launch() {
-    greet(new Printer() {
+    greet(message -> System.out.println(message));
 
-      @Override
-      public void print(String message) {
-        System.out.println(message);
-      }
-
-    });
+    Printer printer = message -> System.out.println(message);
   }
 
   public static void greet(Printer printer) {
