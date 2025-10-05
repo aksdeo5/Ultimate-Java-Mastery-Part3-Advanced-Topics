@@ -1,38 +1,18 @@
 package com.aksdeo5.lamdas;
 
+import java.util.List;
+
 public class LambdasDemo {
 
-  public LambdasDemo() {
-  }
-
-  public LambdasDemo(String message) {
-    System.out.println(message);
-  }
-
   public static void launch() {
-    greet(LambdasDemo::printStatic);
-    greet(LambdasDemo::new);
-  }
+    List<Integer> list = List.of(1, 2, 3);
 
-  public static void greet(Printer printer) {
-    printer.print("Hello, world!");
-  }
+    // Imperative Programming (for, if-else, switch-case)
+    for (var item : list)
+      System.out.println(item);
 
-  public static void printStatic(String message) {
-    System.out.println(message);
-  }
-
-  public void run() {
-    greetInstance(this::printInstance);
-    greetInstance(LambdasDemo::new);
-  }
-
-  public void greetInstance(Printer printer) {
-    printer.print("Hello, world!");
-  }
-
-  public void printInstance(String message) {
-    System.out.println(message);
+    // Declarative Programming
+    list.forEach(item -> System.out.println(item));
   }
 
 }
