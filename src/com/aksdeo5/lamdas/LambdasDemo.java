@@ -5,9 +5,10 @@ import java.util.function.Predicate;
 public class LambdasDemo {
 
   public static void launch() {
-    Predicate<String> isLongerThan5 = str -> str.length() > 5;
+    Predicate<String> hasLeftBrace = str -> str.startsWith("{");
+    Predicate<String> hasRightBrace = str -> str.endsWith("}");
 
-    var result = isLongerThan5.test("sky");
+    var result = hasLeftBrace.and(hasRightBrace).test("{key=value}");
     System.out.println(result);
   }
 
