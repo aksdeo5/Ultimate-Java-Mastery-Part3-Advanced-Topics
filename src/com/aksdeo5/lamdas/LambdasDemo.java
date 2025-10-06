@@ -5,9 +5,14 @@ import java.util.function.Function;
 public class LambdasDemo {
 
   public static void launch() {
-    Function<String, Integer> map = str -> str.length();
+    // "key:value"
+    // First: "key=value"
+    // Second: "{key=value}"
 
-    var result = map.apply("Sky");
+    Function<String, String> replaceColon = (str) -> str.replace(":", "=");
+    Function<String, String> addBraces = (str) -> String.format("%s%s%s", "{", str, "}");
+
+    var result = replaceColon.andThen(addBraces).apply("key:value");
     System.out.println(result);
   }
 
