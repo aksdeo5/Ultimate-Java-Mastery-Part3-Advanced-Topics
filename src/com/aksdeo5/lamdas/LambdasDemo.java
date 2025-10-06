@@ -1,14 +1,14 @@
 package com.aksdeo5.lamdas;
 
-import java.util.function.Supplier;
+import java.util.function.Function;
 
 public class LambdasDemo {
 
   public static void launch() {
-    Supplier<Double> random = () -> Math.random();
+    Function<String, Integer> map = str -> str.length();
 
-    var value = random.get();
-    System.out.println(value);
+    var result = map.apply("Sky");
+    System.out.println(result);
   }
 
 }
