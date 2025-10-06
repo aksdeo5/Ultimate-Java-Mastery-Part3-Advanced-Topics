@@ -1,18 +1,13 @@
 package com.aksdeo5.lamdas;
 
-import java.util.function.Function;
+import java.util.function.Predicate;
 
 public class LambdasDemo {
 
   public static void launch() {
-    // "key:value"
-    // First: "key=value"
-    // Second: "{key=value}"
+    Predicate<String> isLongerThan5 = str -> str.length() > 5;
 
-    Function<String, String> replaceColon = (str) -> str.replace(":", "=");
-    Function<String, String> addBraces = (str) -> String.format("%s%s%s", "{", str, "}");
-
-    var result = replaceColon.andThen(addBraces).apply("key:value");
+    var result = isLongerThan5.test("sky");
     System.out.println(result);
   }
 
