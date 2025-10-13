@@ -1,11 +1,11 @@
 package com.aksdeo5;
 
-import com.aksdeo5.lamdas.LambdasDemo;
+import com.aksdeo5.streams.StreamsDemo;
 
 public class App {
     public static void main(String[] args) {
 
-        LambdasDemo.launch();
+        StreamsDemo.launch();
 
     }
 }
