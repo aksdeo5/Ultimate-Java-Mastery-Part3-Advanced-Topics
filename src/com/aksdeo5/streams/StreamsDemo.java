@@ -1,28 +1,31 @@
 package com.aksdeo5.streams;
 
-import java.util.List;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
+import java.util.stream.Stream;
 
 public class StreamsDemo {
 
+  @SuppressWarnings("unused")
   public static void launch() {
-    List<Movie> movies = List.of(
-        new Movie("a", 10),
-        new Movie("b", 15),
-        new Movie("c", 20));
+    Collection<Integer> collection = new ArrayList<>();
+    var collectionStream = collection.stream();
 
-    var count = 0L;
+    int[] array = new int[0];
+    var arrayStream = Arrays.stream(array);
 
-    // // Imperative Programming
-    // for (Movie movie : movies)
-    // if (movie.getLikes() > 10)
-    // count++;
+    var arbitariesStream = Stream.of(1, 2, 3);
 
-    // Declrative Programming
-    count = movies.stream()
-        .filter(movie -> movie.getLikes() > 10)
-        .count();
+    var randomNumberStream = Stream.generate(() -> Math.random());
+    randomNumberStream
+        .limit(3)
+        .forEach(n -> System.out.println(n));
 
-    System.out.println(count);
+    var iterateFrom1Stream = Stream.iterate(1, n -> n + 1);
+    iterateFrom1Stream
+        .limit(3)
+        .forEach(n -> System.out.println(n));
   }
 
 }
