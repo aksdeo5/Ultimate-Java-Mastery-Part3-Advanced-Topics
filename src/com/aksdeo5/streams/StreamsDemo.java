@@ -1,7 +1,6 @@
 package com.aksdeo5.streams;
 
 import java.util.List;
-import java.util.function.Predicate;
 
 public class StreamsDemo {
 
@@ -11,9 +10,22 @@ public class StreamsDemo {
         new Movie("b", 20),
         new Movie("c", 30));
 
-    Predicate<Movie> isPopular = movie -> movie.getLikes() > 10;
+    // Slicing streams
+
+    // Pagination
+    final int pageSize = 10;
+    final int pageNo = 3;
     movies.stream()
-        .filter(isPopular)
+        .skip((pageNo - 1) * pageSize)
+        .limit(pageSize)
+        .forEach(movie -> System.out.println(movie.getTitle()));
+
+    movies.stream()
+        .takeWhile(movie -> movie.getLikes() < 30)
+        .forEach(movie -> System.out.println(movie.getTitle()));
+
+    movies.stream()
+        .dropWhile(movie -> movie.getLikes() < 30)
         .forEach(movie -> System.out.println(movie.getTitle()));
   }
 
