@@ -1,6 +1,5 @@
 package com.aksdeo5.streams;
 
-@SuppressWarnings("unused")
 public class Movie {
   private String title;
   private int likes;
@@ -10,7 +9,12 @@ public class Movie {
     this.likes = likes;
   }
 
+  public String getTitle() {
+    return title;
+  }
+
   public int getLikes() {
     return likes;
   }
+
 }
