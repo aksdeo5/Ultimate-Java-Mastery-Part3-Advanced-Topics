@@ -1,7 +1,7 @@
 package com.aksdeo5.streams;
 
 import java.util.List;
-import java.util.stream.Stream;
+import java.util.function.Predicate;
 
 public class StreamsDemo {
 
@@ -11,14 +11,10 @@ public class StreamsDemo {
         new Movie("b", 20),
         new Movie("c", 30));
 
+    Predicate<Movie> isPopular = movie -> movie.getLikes() > 10;
     movies.stream()
-        .map(movie -> movie.getTitle())
-        .forEach(title -> System.out.println(title));
-
-    var stream = Stream.of(List.of(1, 2, 3), List.of(4, 5, 6));
-    stream
-        .flatMap(list -> list.stream())
-        .forEach(n -> System.out.println(n));
+        .filter(isPopular)
+        .forEach(movie -> System.out.println(movie.getTitle()));
   }
 
 }
