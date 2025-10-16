@@ -1,24 +1,15 @@
 package com.aksdeo5.streams;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 public class StreamsDemo {
 
 	public static void launch() {
-		var movies = List.of(
-				new Movie("a", 10, Genre.ACTION),
-				new Movie("b", 20, Genre.THRILLER),
-				new Movie("c", 30, Genre.THRILLER));
+		// IntStream range1to5 = IntStream.range(1, 5);
+		// range1to5.forEach(System.out::println);
 
-		var partitionedByMoreThan10Likes = movies.stream()
-				.collect(Collectors.partitioningBy(m -> m.getLikes() > 10));
-		System.out.println(partitionedByMoreThan10Likes);
-
-		var partitionedByMoreThan10LikesListString = movies.stream()
-				.collect(Collectors.partitioningBy(m -> m.getLikes() > 10,
-						Collectors.mapping(Movie::getTitle, Collectors.joining(", "))));
-		System.out.println(partitionedByMoreThan10LikesListString);
+		IntStream rangeClosed1to5 = IntStream.rangeClosed(1, 5);
+		rangeClosed1to5.forEach(System.out::println);
 	}
 
 }
