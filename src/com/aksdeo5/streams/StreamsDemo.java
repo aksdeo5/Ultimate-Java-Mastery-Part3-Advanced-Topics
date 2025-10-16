@@ -11,21 +11,14 @@ public class StreamsDemo {
 				new Movie("b", 20, Genre.THRILLER),
 				new Movie("c", 30, Genre.THRILLER));
 
-		var moviesByGenre = movies.stream()
-				.collect(Collectors.groupingBy(Movie::getGenre));
-		System.out.println(moviesByGenre);
+		var partitionedByMoreThan10Likes = movies.stream()
+				.collect(Collectors.partitioningBy(m -> m.getLikes() > 10));
+		System.out.println(partitionedByMoreThan10Likes);
 
-		var movieSetsByGenre = movies.stream()
-				.collect(Collectors.groupingBy(Movie::getGenre, Collectors.toSet()));
-		System.out.println(movieSetsByGenre);
-
-		var countsByGenre = movies.stream()
-				.collect(Collectors.groupingBy(Movie::getGenre, Collectors.counting()));
-		System.out.println(countsByGenre);
-
-		var titleListStringByGenre = movies.stream()
-				.collect(Collectors.groupingBy(Movie::getGenre, Collectors.mapping(Movie::getTitle, Collectors.joining(", "))));
-		System.out.println(titleListStringByGenre);
+		var partitionedByMoreThan10LikesListString = movies.stream()
+				.collect(Collectors.partitioningBy(m -> m.getLikes() > 10,
+						Collectors.mapping(Movie::getTitle, Collectors.joining(", "))));
+		System.out.println(partitionedByMoreThan10LikesListString);
 	}
 
 }
