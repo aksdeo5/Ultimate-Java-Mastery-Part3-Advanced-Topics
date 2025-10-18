@@ -1,20 +1,28 @@
 package com.aksdeo5.concurrency;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ConcurrencyDemo {
 
   public static void launch() {
-    System.out.println(Thread.currentThread().getName());
+    var status = new DownloadStatus();
 
-    Thread thread = new Thread(new DownloadFileTask());
-    thread.start();
+    List<Thread> threads = new ArrayList<>();
+    for (int i = 0; i < 10; i++)
+      threads.add(new Thread(new DownloadFileTask(status)));
 
-    try {
-      Thread.sleep(1000);
-    } catch (InterruptedException e) {
-      e.printStackTrace();
-    }
+    for (var thread : threads)
+      thread.start();
 
-    thread.interrupt();
+    for (var thread : threads)
+      try {
+        thread.join();
+      } catch (InterruptedException e) {
+        e.printStackTrace();
+      }
+
+    System.out.println(status.getTotalBytes());
   }
 
 }
