@@ -6,13 +6,11 @@ import java.util.List;
 public class ConcurrencyDemo {
 
   public static void launch() {
-    List<DownloadFileTask> tasks = new ArrayList<>();
+    var status = new DownloadStatus();
+
     List<Thread> threads = new ArrayList<>();
-    for (int i = 0; i < 10; i++) {
-      var task = new DownloadFileTask();
-      tasks.add(task);
-      threads.add(new Thread(task));
-    }
+    for (int i = 0; i < 10; i++)
+      threads.add(new Thread(new DownloadFileTask(status)));
 
     for (var thread : threads)
       thread.start();
@@ -24,11 +22,7 @@ public class ConcurrencyDemo {
         e.printStackTrace();
       }
 
-    var totalBytesDownloaded = tasks.stream()
-        .map(t -> t.getStatus().getTotalBytes())
-        .reduce(0, Integer::sum);
-
-    System.out.println(totalBytesDownloaded);
+    System.out.println(status.getTotalBytes());
   }
 
 }
