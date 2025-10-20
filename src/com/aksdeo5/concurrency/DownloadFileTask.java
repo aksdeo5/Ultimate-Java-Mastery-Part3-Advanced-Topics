@@ -16,6 +16,9 @@ public class DownloadFileTask implements Runnable {
       status.incrementTotalBytes();
 
     status.done();
+    synchronized (status) {
+      status.notifyAll();
+    }
 
     System.out.println("Download complete: " + Thread.currentThread().getName());
   }

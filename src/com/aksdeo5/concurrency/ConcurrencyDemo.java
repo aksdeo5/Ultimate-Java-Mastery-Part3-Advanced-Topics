@@ -8,6 +8,13 @@ public class ConcurrencyDemo {
     var thread1 = new Thread(new DownloadFileTask(status));
     var thread2 = new Thread(() -> {
       while (!status.isDone()) {
+        try {
+          synchronized (status) {
+            status.wait();
+          }
+        } catch (InterruptedException e) {
+          e.printStackTrace();
+        }
       }
       System.out.println(status.getTotalBytes());
     });
