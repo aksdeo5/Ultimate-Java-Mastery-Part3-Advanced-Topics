@@ -1,39 +1,15 @@
 package com.aksdeo5.concurrency;
 
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class DownloadStatus {
-  private int totalBytes;
-  private int totalFiles;
-  private volatile boolean isDone;
+  private AtomicInteger totalBytes = new AtomicInteger();
 
-  private Object totalBytesLock = new Object();
-  private Object totalFilesLock = new Object();
-
-  public boolean isDone() {
-    return isDone;
-  }
-
-  public void done() {
-    isDone = true;
+  public void incrementTotalBytes() {
+    totalBytes.incrementAndGet();
   }
 
   public int getTotalBytes() {
-    return totalBytes;
+    return totalBytes.get();
   }
-
-  public int getTotalFiles() {
-    return totalFiles;
-  }
-
-  public void incrementTotalBytes() {
-    synchronized (totalBytesLock) {
-      totalBytes++;
-    }
-  }
-
-  public void incrementTotalFiles() {
-    synchronized (totalFilesLock) {
-      totalFiles++;
-    }
-  }
-
 }
