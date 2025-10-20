@@ -1,15 +1,15 @@
 package com.aksdeo5.concurrency;
 
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.LongAdder;
 
 public class DownloadStatus {
-  private AtomicInteger totalBytes = new AtomicInteger();
+  private LongAdder totalBytes = new LongAdder();
 
   public void incrementTotalBytes() {
-    totalBytes.incrementAndGet();
+    totalBytes.increment();
   }
 
   public int getTotalBytes() {
-    return totalBytes.get();
+    return totalBytes.intValue();
   }
 }
