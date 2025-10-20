@@ -12,8 +12,10 @@ public class DownloadFileTask implements Runnable {
   public void run() {
     System.out.println("Downloading a file: " + Thread.currentThread().getName());
 
-    for (int i = 1; i <= 10_000; i++)
+    for (int i = 1; i <= 1000_000; i++)
       status.incrementTotalBytes();
+
+    status.done();
 
     System.out.println("Download complete: " + Thread.currentThread().getName());
   }

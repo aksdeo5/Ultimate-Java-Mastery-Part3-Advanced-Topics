@@ -3,8 +3,18 @@ package com.aksdeo5.concurrency;
 public class DownloadStatus {
   private int totalBytes;
   private int totalFiles;
+  private volatile boolean isDone;
+
   private Object totalBytesLock = new Object();
   private Object totalFilesLock = new Object();
+
+  public boolean isDone() {
+    return isDone;
+  }
+
+  public void done() {
+    isDone = true;
+  }
 
   public int getTotalBytes() {
     return totalBytes;
