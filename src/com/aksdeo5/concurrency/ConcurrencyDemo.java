@@ -1,29 +1,16 @@
 package com.aksdeo5.concurrency;
 
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class ConcurrencyDemo {
 
   public static void launch() {
-    Collection<Integer> collection = Collections.synchronizedCollection(new ArrayList<>());
+    Map<Integer, String> map = new ConcurrentHashMap<>();
 
-    Thread thread1 = new Thread(() -> collection.addAll(Arrays.asList(1, 2, 3)));
-    Thread thread2 = new Thread(() -> collection.addAll(Arrays.asList(4, 5, 6)));
-
-    thread1.start();
-    thread2.start();
-
-    try {
-      thread1.join();
-      thread2.join();
-    } catch (InterruptedException e) {
-      e.printStackTrace();
-    }
-
-    System.out.println(collection);
+    map.put(1, "a");
+    map.get(1);
+    map.remove(1);
   }
 
 }
