@@ -1,5 +1,6 @@
 package com.aksdeo5.executors;
 
+import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executors;
 
 public class ExecutorsDemo {
@@ -8,8 +9,17 @@ public class ExecutorsDemo {
     var executor = Executors.newFixedThreadPool(2);
 
     try {
-      for (var i = 0; i < 10; i++)
-        executor.submit(() -> System.out.println(Thread.currentThread().getName()));
+      var future = executor.submit(() -> {
+        LongTask.simulate();
+        return 1;
+      });
+
+      System.out.println("Do more work...");
+
+      var result = future.get();
+      System.out.println(result);
+    } catch (InterruptedException | ExecutionException e) {
+      e.printStackTrace();
     } finally {
       executor.shutdown();
     }
