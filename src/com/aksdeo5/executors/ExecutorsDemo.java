@@ -1,23 +1,16 @@
 package com.aksdeo5.executors;
 
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
-import java.util.function.Supplier;
-
 public class ExecutorsDemo {
 
   public static void launch() {
-    Supplier<Integer> task = () -> 1;
-    var future = CompletableFuture.supplyAsync(task);
+    var service = new MailService();
+    service.sendAsync();
+    System.out.println("Hello, world!");
 
     try {
-      var result = future.get();
-      System.out.println(result);
-
-    } catch (InterruptedException | ExecutionException e) {
+      Thread.sleep(5000);
+    } catch (InterruptedException e) {
       e.printStackTrace();
     }
-
   }
-
 }
