@@ -1,14 +1,19 @@
 package com.aksdeo5.executors;
 
+import java.util.concurrent.CompletableFuture;
+
 public class ExecutorsDemo {
 
   public static void launch() {
-    var service = new MailService();
-    service.sendAsync();
-    System.out.println("Hello, world!");
+    var future = CompletableFuture.supplyAsync(() -> 1);
+
+    future.thenAcceptAsync((result) -> {
+      System.out.println(Thread.currentThread().getName());
+      System.out.println(result);
+    });
 
     try {
-      Thread.sleep(5000);
+      Thread.sleep(2000);
     } catch (InterruptedException e) {
       e.printStackTrace();
     }
