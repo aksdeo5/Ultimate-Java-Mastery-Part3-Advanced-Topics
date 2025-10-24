@@ -1,21 +1,16 @@
 package com.aksdeo5.executors;
 
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.ExecutionException;
 
 public class ExecutorsDemo {
 
-  public static void launch() {
-    var future = CompletableFuture.supplyAsync(() -> {
-      System.out.println("Getting current weather...");
-      throw new IllegalStateException();
-    });
+  private static int toFahrenheit(int celcius) {
+    return (int) (celcius * 1.8 + 32);
+  }
 
-    try {
-      var result = future.exceptionally(e -> 1).get();
-      System.out.println(result);
-    } catch (InterruptedException | ExecutionException e) {
-      e.printStackTrace();
-    }
+  public static void launch() {
+    CompletableFuture.supplyAsync(() -> 20)
+        .thenApply(ExecutorsDemo::toFahrenheit)
+        .thenAccept(System.out::println);
   }
 }
