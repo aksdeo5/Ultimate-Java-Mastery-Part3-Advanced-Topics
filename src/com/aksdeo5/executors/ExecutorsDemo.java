@@ -4,13 +4,18 @@ import java.util.concurrent.CompletableFuture;
 
 public class ExecutorsDemo {
 
-  private static int toFahrenheit(int celcius) {
-    return (int) (celcius * 1.8 + 32);
+  public static void launch() {
+    final String id = "id";
+    getUserEmailAsync(id)
+        .thenCompose(ExecutorsDemo::getUserPlaylistAsync)
+        .thenAccept(System.out::println);
   }
 
-  public static void launch() {
-    CompletableFuture.supplyAsync(() -> 20)
-        .thenApply(ExecutorsDemo::toFahrenheit)
-        .thenAccept(System.out::println);
+  private static CompletableFuture<String> getUserPlaylistAsync(String email) {
+    return CompletableFuture.supplyAsync(() -> "playlist");
+  }
+
+  private static CompletableFuture<String> getUserEmailAsync(String id) {
+    return CompletableFuture.supplyAsync(() -> "email");
   }
 }
