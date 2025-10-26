@@ -5,17 +5,12 @@ import java.util.concurrent.CompletableFuture;
 public class ExecutorsDemo {
 
   public static void launch() {
-    final String id = "id";
-    getUserEmailAsync(id)
-        .thenCompose(ExecutorsDemo::getUserPlaylistAsync)
+    var first = CompletableFuture.supplyAsync(() -> "20USD")
+        .thenApply(str -> Integer.parseInt(str.replace("USD", "")));
+    var second = CompletableFuture.supplyAsync(() -> 0.9);
+
+    first.thenCombine(second, (price, rate) -> price * rate)
         .thenAccept(System.out::println);
   }
 
-  private static CompletableFuture<String> getUserPlaylistAsync(String email) {
-    return CompletableFuture.supplyAsync(() -> "playlist");
-  }
-
-  private static CompletableFuture<String> getUserEmailAsync(String id) {
-    return CompletableFuture.supplyAsync(() -> "email");
-  }
 }
