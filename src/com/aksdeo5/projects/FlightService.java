@@ -1,11 +1,19 @@
 package com.aksdeo5.projects;
 
+import java.util.List;
 import java.util.Random;
 import java.util.concurrent.CompletableFuture;
 
 import com.aksdeo5.executors.LongTask;
 
 public class FlightService {
+  public List<CompletableFuture<Quote>> getQuotesAsync() {
+    var sites = List.of("site1", "site2", "site3");
+    return sites.stream()
+        .map(this::getQuoteAsync)
+        .toList();
+  }
+
   public CompletableFuture<Quote> getQuoteAsync(String site) {
     return CompletableFuture.supplyAsync(() -> {
       System.out.println("Getting quote from " + site);

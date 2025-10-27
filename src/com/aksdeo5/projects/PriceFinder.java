@@ -4,8 +4,8 @@ public class PriceFinder {
 
   public static void launch() {
     var service = new FlightService();
-    service.getQuoteAsync("site1")
-        .thenAccept(System.out::println);
+    service.getQuotesAsync()
+        .forEach(future -> future.thenAccept(System.out::println));
 
     try {
       Thread.sleep(10_000);
