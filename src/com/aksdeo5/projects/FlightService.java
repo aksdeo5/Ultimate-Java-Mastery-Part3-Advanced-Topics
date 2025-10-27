@@ -17,7 +17,7 @@ public class FlightService {
   public CompletableFuture<Quote> getQuoteAsync(String site) {
     return CompletableFuture.supplyAsync(() -> {
       System.out.println("Getting quote from " + site);
-      LongTask.simulate();
+      LongTask.simulate(1_000 + new Random().nextInt(2_000));
       var price = 100 + new Random().nextInt(10);
       return new Quote(site, price);
     });

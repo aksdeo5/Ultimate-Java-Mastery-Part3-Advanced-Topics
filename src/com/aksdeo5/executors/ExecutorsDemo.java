@@ -8,7 +8,7 @@ public class ExecutorsDemo {
 
   public static void launch() {
     var future = CompletableFuture.supplyAsync(() -> {
-      LongTask.simulate();
+      LongTask.simulate(3_000);
       return 1;
     });
 
